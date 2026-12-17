@@ -1,0 +1,146 @@
+class Notification {
+    String recipient;
+    String message;
+
+    Notification(String recipient, String message) {
+        this.recipient = recipient;
+        this.message = message;
+    }
+
+    // Copy constructor
+    Notification(Notification n) {
+        this.recipient = n.recipient;
+        this.message = n.message;
+    }
+
+    void send() {
+        System.out.println("Recipient: " + recipient);
+        System.out.println("Message: " + message);
+    }
+}
+
+class EmailNotification extends Notification {
+    String subject;
+    boolean attachment;
+
+    EmailNotification(String recipient, String message,
+                      String subject, boolean attachment) {
+
+        super(recipient, message);
+        this.subject = subject;
+        this.attachment = attachment;
+    }
+
+    // Copy constructor
+    EmailNotification(EmailNotification e) {
+        super(e);
+        this.subject = e.subject;
+        this.attachment = e.attachment;
+    }
+
+    @Override
+    void send() {
+        System.out.println("\nEMAIL NOTIFICATION");
+        super.send();
+        System.out.println("Subject: " + subject);
+        System.out.println("Attachment: " + attachment);
+    }
+}
+
+class SMSNotification extends Notification {
+    String phone_number;
+    int character_limit;
+
+    SMSNotification(String recipient, String message,
+                    String phone_number, int character_limit) {
+
+        super(recipient, message);
+        this.phone_number = phone_number;
+        this.character_limit = character_limit;
+    }
+
+    // Copy constructor
+    SMSNotification(SMSNotification s) {
+        super(s);
+        this.phone_number = s.phone_number;
+        this.character_limit = s.character_limit;
+    }
+
+    @Override
+    void send() {
+        System.out.println("\nSMS NOTIFICATION");
+        System.out.println("Recipient: " + recipient);
+        System.out.println("Phone Number: " + phone_number);
+
+        // Truncate message if it exceeds the limit
+        String sms = message;
+
+        if (sms.length() > character_limit) {
+            sms = sms.substring(0, character_limit);
+        }
+
+        System.out.println("Message: " + sms);
+        System.out.println("Character Limit: " + character_limit);
+    }
+}
+
+class PushNotification extends Notification {
+    String device_id;
+    String priority;
+
+    PushNotification(String recipient, String message,
+                     String device_id, String priority) {
+
+        super(recipient, message);
+        this.device_id = device_id;
+        this.priority = priority;
+    }
+
+    // Copy constructor
+    PushNotification(PushNotification p) {
+        super(p);
+        this.device_id = p.device_id;
+        this.priority = p.priority;
+    }
+
+    @Override
+    void send() {
+        System.out.println("\nPUSH NOTIFICATION");
+        super.send();
+        System.out.println("Device ID: " + device_id);
+        System.out.println("Priority: " + priority);
+    }
+}
+
+public class Program9 {
+    public static void main(String[] args) {
+
+        String recipient = "Ravi";
+        String message = "Your order has been successfully delivered. Thank you!";
+
+        // Original notifications
+        EmailNotification email = new EmailNotification(
+            recipient, message, "Order Update", true
+        );
+
+        SMSNotification sms = new SMSNotification(
+            recipient, message, "9876543210", 30
+        );
+
+        PushNotification push = new PushNotification(
+            recipient, message, "DEV101", "High"
+        );
+
+        // Copy previous notifications
+        EmailNotification emailCopy = new EmailNotification(email);
+
+        SMSNotification smsCopy = new SMSNotification(sms);
+
+        PushNotification pushCopy = new PushNotification(push);
+
+        // Send through all three channels
+        emailCopy.send();
+        smsCopy.send();
+        pushCopy.send();
+    }
+}
