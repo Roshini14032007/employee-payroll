@@ -1,0 +1,100 @@
+class Product {
+    int id;
+    String name;
+    double price;
+
+    Product(int id, String name, double price) {
+        this.id = id;
+        this.name = name;
+        this.price = price;
+
+        System.out.println("Product Constructor");
+    }
+
+    // Base price calculation
+    double finalPrice() {
+        return price;
+    }
+}
+
+class ElectronicProduct extends Product {
+    int warranty_months;
+    String brand;
+
+    ElectronicProduct(int id, String name, double price,
+                      int warranty_months, String brand) {
+
+        super(id, name, price);
+
+        this.warranty_months = warranty_months;
+        this.brand = brand;
+
+        System.out.println("ElectronicProduct Constructor");
+    }
+
+    // Adds 18% GST to product price
+    @Override
+    double finalPrice() {
+        double gst = super.finalPrice() * 18 / 100;
+
+        return super.finalPrice() + gst;
+    }
+}
+
+class Smartphone extends ElectronicProduct {
+    int ram;
+    int storage;
+    int battery;
+    double exchange_discount;
+
+    Smartphone(int id, String name, double price,
+               int warranty_months, String brand,
+               int ram, int storage, int battery,
+               double exchange_discount) {
+
+        super(id, name, price, warranty_months, brand);
+
+        this.ram = ram;
+        this.storage = storage;
+        this.battery = battery;
+        this.exchange_discount = exchange_discount;
+
+        System.out.println("Smartphone Constructor");
+    }
+
+    // Applies exchange discount after GST
+    @Override
+    double finalPrice() {
+        double priceWithGST = super.finalPrice();
+
+        return priceWithGST - exchange_discount;
+    }
+
+    void display() {
+        System.out.println("\nProduct Details");
+        System.out.println("ID: " + id);
+        System.out.println("Name: " + name);
+        System.out.println("Brand: " + brand);
+        System.out.println("Price: " + price);
+        System.out.println("Warranty: " + warranty_months + " months");
+        System.out.println("RAM: " + ram + " GB");
+        System.out.println("Storage: " + storage + " GB");
+        System.out.println("Battery: " + battery + " mAh");
+        System.out.println("Exchange Discount: " + exchange_discount);
+        System.out.println("Final Price: " + finalPrice());
+    }
+}
+
+public class Program5 {
+    public static void main(String[] args) {
+
+        Smartphone s = new Smartphone(
+            101, "Smartphone", 30000,
+            12, "Samsung",
+            8, 128, 5000,
+            2000
+        );
+
+        s.display();
+    }
+}
