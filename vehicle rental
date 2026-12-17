@@ -1,0 +1,101 @@
+class Vehicle {
+    String reg_no;
+    String brand;
+    double rent_per_day;
+
+    // Default constructor
+    Vehicle() {
+        System.out.println("Vehicle Default Constructor");
+    }
+
+    // Parameterized constructor
+    Vehicle(String reg_no, String brand, double rent_per_day) {
+        this.reg_no = reg_no;
+        this.brand = brand;
+        this.rent_per_day = rent_per_day;
+
+        System.out.println("Vehicle Parameterized Constructor");
+    }
+
+    // Copy constructor
+    Vehicle(Vehicle v) {
+        this.reg_no = v.reg_no;
+        this.brand = v.brand;
+        this.rent_per_day = v.rent_per_day;
+
+        System.out.println("Vehicle Copy Constructor");
+    }
+}
+
+class Car extends Vehicle {
+    int seats;
+    boolean ac;
+
+    // Default constructor
+    Car() {
+        super();
+        System.out.println("Car Default Constructor");
+    }
+
+    // Parameterized constructor
+    Car(String reg_no, String brand, double rent_per_day,
+        int seats, boolean ac) {
+
+        super(reg_no, brand, rent_per_day);
+
+        this.seats = seats;
+        this.ac = ac;
+
+        System.out.println("Car Parameterized Constructor");
+    }
+
+    // Copy constructor
+    Car(Car c) {
+        super(c);
+
+        this.seats = c.seats;
+        this.ac = c.ac;
+
+        System.out.println("Car Copy Constructor");
+    }
+
+    // Calculate rent
+    double calculateRent(int days) {
+        double total = rent_per_day * days;
+
+        if (ac) {
+            total = total + (total * 10 / 100);
+        }
+
+        return total;
+    }
+
+    void display(int days) {
+        System.out.println("Registration Number: " + reg_no);
+        System.out.println("Brand: " + brand);
+        System.out.println("Rent Per Day: " + rent_per_day);
+        System.out.println("Seats: " + seats);
+        System.out.println("AC: " + ac);
+        System.out.println("Total Rent: " + calculateRent(days));
+        System.out.println("----------------------");
+    }
+}
+
+public class Program3 {
+    public static void main(String[] args) {
+
+        // Placeholder object
+        Car c1 = new Car();
+
+        // Fully specified object
+        Car c2 = new Car("TN01AB1234", "Toyota", 2000, 5, true);
+
+        // Clone existing object
+        Car c3 = new Car(c2);
+
+        System.out.println("\nCar Details:");
+
+        c2.display(3);
+        c3.display(2);
+    }
+}
